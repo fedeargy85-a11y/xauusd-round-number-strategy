@@ -1,0 +1,18 @@
+//@version=5
+strategy("XAUUSD Round Number Strategy", overlay=true)
+
+// Input for round number level
+roundLevel = input(0, title="Round Number Level", type=input.integer)
+
+// Long logic: when price crosses above the round number level
+longCondition = ta.crossover(close, roundLevel)
+if (longCondition)
+    strategy.entry("Long", strategy.long)
+
+// Short logic: when price crosses below the round number level
+shortCondition = ta.crossunder(close, roundLevel)
+if (shortCondition)
+    strategy.entry("Short", strategy.short)
+
+// Plot the round number level
+hline(roundLevel, "Round Level", color=color.red)
