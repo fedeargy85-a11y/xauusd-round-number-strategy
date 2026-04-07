@@ -1,0 +1,21 @@
+//@version=5
+indicator("Round Numbers Indicator", overlay=true)
+
+// Function to draw round numbers
+f_draw_round_number(level) => 
+    var label round_number_label = na
+    if (na(round_number_label))
+        round_number_label := label.new(na, na, str.tostring(level), color=color.new(color.blue, 0), style=label.style_label_down, textcolor=color.white, size=size.small)
+    label.set_xy(round_number_label, bar_index, level)
+
+// Specify the round numbers
+round_levels = array.new_float()
+for i = 1800 to 2100 by 100  // Adjust the range as necessary
+    array.push(round_levels, i)
+
+// Draw the round number levels on the chart
+for i = 0 to array.size(round_levels) - 1
+    level = array.get(round_levels, i)
+    f_draw_round_number(level)
+
+bgcolor(color.new(color.black, 90), title="Background Color")
